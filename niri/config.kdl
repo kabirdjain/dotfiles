@@ -264,9 +264,7 @@ layout {
 // See the binds section below for more spawn examples.
 
 // This line starts waybar, a commonly used bar for Wayland compositors.
-spawn-sh-at-startup "awww-daemon"
 spawn-sh-at-startup "awww-daemon -n overlay"
-spawn-sh-at-startup "awww img ~/.dotfiles/misc/clovis.jpeg"
 spawn-sh-at-startup "awww img -n overlay ~/.dotfiles/misc/clovis.jpeg"
 spawn-sh-at-startup "noctalia"
 

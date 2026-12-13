@@ -28,12 +28,12 @@ autostart = [
 ]
 
 mod_key = "Super"
-# xwayland = false
+# xwayland = true
 # Sharp X11 apps and games on scaled outputs; they see physical resolutions.
-# xwayland_native_resolution = true
+xwayland_native_resolution = true
 # Umbriel announces the X11 interface scale and cursor theme through XSETTINGS.
 # Turn this off to run your own manager, such as xsettingsd.
-# xwayland_xsettings = false
+xwayland_xsettings = false
 
 # ==============================================================================
 # Lid events
@@ -63,11 +63,19 @@ mod_key = "Super"
 # https://docs.noctalia.dev/umbriel/outputs/
 #
 [output.DP-1]
-mode = "3840x2160@160"
+mode = "3840x2160@160.000"
 position = [0, 0]
 scale = 1.5
 focus_at_startup = true
 hdr = "on"
+
+[output.eDP-1]
+mode = "2560x1440@60"
+position = [0, 0]
+scale = 1.5
+focus_at_startup = true
+hdr = "on"
+
 
 # ==============================================================================
 # Appearance
@@ -120,7 +128,7 @@ saturation = 1
 [input.keyboard]
 numlock_toggle = true
 [input.focus]
-follows_mouse = true
+follows_mouse = "always"
 follows_mouse_max_scroll = 0.0
 
 # Confine touch input to one display.
@@ -139,25 +147,25 @@ follows_mouse_max_scroll = 0.0
 [keybinds]
 
 # Applications and session
-"Mod+Q" = { action = "spawn:kitty", repeat = false }
-"Mod+Space" = "spawn:noctalia msg panel-toggle launcher"
+"Mod+Q" = { action = "spawn kitty", repeat = false }
+"Mod+Space" = "spawn noctalia msg panel-toggle launcher"
 "Mod+C" = { action = "window-close", repeat = false }
-"Mod+F" = { action = "spawn:firefox", repeat = false }
-"Mod+E" = { action = "spawn:kitty -e yazi", repeat = false }
+"Mod+F" = { action = "spawn firefox", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Escape" = "session-quit"
 "Mod+Shift+Slash" = { action = "shortcuts-inhibit-toggle", allow_when_inhibited = true, repeat = false }
 
 # Media, volume and brightness keys from any input device, routed through the
 # Noctalia shell so its OSDs show. Safe while the session is locked.
 # https://docs.noctalia.dev/noctalia/compositor-settings/umbriel
-"XF86AudioRaiseVolume" = { action = "spawn:noctalia msg volume-up", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn:noctalia msg volume-down", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn:noctalia msg volume-mute", allow_when_locked = true, repeat = false }
-"XF86AudioPlay" = { action = "spawn:noctalia msg media toggle", allow_when_locked = true, repeat = false }
-"XF86AudioNext" = { action = "spawn:noctalia msg media next", allow_when_locked = true }
-"XF86AudioPrev" = { action = "spawn:noctalia msg media previous", allow_when_locked = true }
-"XF86MonBrightnessUp" = { action = "spawn:noctalia msg brightness-up", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn:noctalia msg brightness-down", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true, repeat = false }
+"XF86AudioPlay" = { action = "spawn noctalia msg media toggle", allow_when_locked = true, repeat = false }
+"XF86AudioNext" = { action = "spawn noctalia msg media next", allow_when_locked = true }
+"XF86AudioPrev" = { action = "spawn noctalia msg media previous", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down", allow_when_locked = true }
 
 # Focus and movement
 "Mod+Left" = "window-focus-left"
@@ -196,24 +204,24 @@ follows_mouse_max_scroll = 0.0
 "Mod+O" = { action = "overview-toggle", repeat = false }
 
 # Workspaces
-"Mod+1" = "workspace-switch:1"
-"Mod+2" = "workspace-switch:2"
-"Mod+3" = "workspace-switch:3"
-"Mod+4" = "workspace-switch:4"
-"Mod+5" = "workspace-switch:5"
-"Mod+6" = "workspace-switch:6"
-"Mod+7" = "workspace-switch:7"
-"Mod+8" = "workspace-switch:8"
-"Mod+9" = "workspace-switch:9"
-"Mod+Shift+1" = "window-move-to-workspace:1"
-"Mod+Shift+2" = "window-move-to-workspace:2"
-"Mod+Shift+3" = "window-move-to-workspace:3"
-"Mod+Shift+4" = "window-move-to-workspace:4"
-"Mod+Shift+5" = "window-move-to-workspace:5"
-"Mod+Shift+6" = "window-move-to-workspace:6"
-"Mod+Shift+7" = "window-move-to-workspace:7"
-"Mod+Shift+8" = "window-move-to-workspace:8"
-"Mod+Shift+9" = "window-move-to-workspace:9"
+"Mod+1" = "workspace-switch 1"
+"Mod+2" = "workspace-switch 2"
+"Mod+3" = "workspace-switch 3"
+"Mod+4" = "workspace-switch 4"
+"Mod+5" = "workspace-switch 5"
+"Mod+6" = "workspace-switch 6"
+"Mod+7" = "workspace-switch 7"
+"Mod+8" = "workspace-switch 8"
+"Mod+9" = "workspace-switch 9"
+"Mod+Shift+1" = "window-move-to-workspace 1"
+"Mod+Shift+2" = "window-move-to-workspace 2"
+"Mod+Shift+3" = "window-move-to-workspace 3"
+"Mod+Shift+4" = "window-move-to-workspace 4"
+"Mod+Shift+5" = "window-move-to-workspace 5"
+"Mod+Shift+6" = "window-move-to-workspace 6"
+"Mod+Shift+7" = "window-move-to-workspace 7"
+"Mod+Shift+8" = "window-move-to-workspace 8"
+"Mod+Shift+9" = "window-move-to-workspace 9"
 
 # Scratchpad
 "Mod+Shift+Space" = { action = "window-move-to-scratchpad", repeat = false }
@@ -283,12 +291,12 @@ follows_mouse_max_scroll = 0.0
 "Mod+Shift+C" = "column-center"
 
 # Width adjustments
-"Mod+Minus" = "window-modify-primary-extent:-0.1"
-"Mod+Equal" = "window-modify-primary-extent:0.1"
+"Mod+Minus" = "window-modify-primary-extent -0.1"
+"Mod+Equal" = "window-modify-primary-extent 0.1"
 
 # Height adjustments
-"Mod+Shift+Minus" = "window-modify-secondary-extent:-0.1"
-"Mod+Shift+Equal" = "window-modify-secondary-extent:0.1"
+"Mod+Shift+Minus" = "window-modify-secondary-extent -0.1"
+"Mod+Shift+Equal" = "window-modify-secondary-extent 0.1"
 
 # Fullscreen
 "Mod+Shift+F" = "window-toggle-fullscreen"
@@ -297,9 +305,9 @@ follows_mouse_max_scroll = 0.0
 "Mod+Shift+P" = "dpms-off"
 
 # Screenshot
-"Print" = "spawn:gnome-screenshot"
-"Ctrl+Print" = "spawn:gnome-screenshot -d"
-"Alt+Print" = "spawn:gnome-screenshot -w"
+"Print" = "spawn gnome-screenshot"
+"Ctrl+Print" = "spawn gnome-screenshot -d"
+"Alt+Print" = "spawn gnome-screenshot -w"
 
 # Quit
 "Ctrl+Alt+Delete" = "session-quit"
@@ -436,4 +444,4 @@ action = "overview-open"
 # style = "reveal"          # Default: "slide"
 # effect = "workspace_wipe"
 # duration_ms = 300
-# curve = "easeout"
+
