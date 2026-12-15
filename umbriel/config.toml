@@ -445,3 +445,5 @@ action = "overview-open"
 # effect = "workspace_wipe"
 # duration_ms = 300
 
+[input.touchpad]
+tap = false
