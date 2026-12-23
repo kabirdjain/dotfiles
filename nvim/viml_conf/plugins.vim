@@ -17,6 +17,8 @@ call utils#Cabbrev('ps', 'Lazy sync')
 """"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
 """""""""""""""""""""""""UltiSnips settings"""""""""""""""""""
+
+let g:UltiSnipsNoPythonWarning = 1
 " Trigger configuration. Do not use <tab> if you use YouCompleteMe
 let g:UltiSnipsExpandTrigger='<c-j>'
 

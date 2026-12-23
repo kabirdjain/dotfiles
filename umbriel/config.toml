@@ -305,9 +305,9 @@ follows_mouse_max_scroll = 0.0
 "Mod+Shift+P" = "dpms-off"
 
 # Screenshot
-"Print" = "spawn gnome-screenshot"
-"Ctrl+Print" = "spawn gnome-screenshot -d"
-"Alt+Print" = "spawn gnome-screenshot -w"
+"Print" = "spawn noctalia msg screenshot-fullscreen --save-to-file --directory /home/kabirdjain/Pictures/Screenshots"
+"Ctrl+Shift+Print" = "spawn noctalia msg screenshot-region --save-to-file --directory /home/kabirdjain/Pictures/Screenshots"
+"Alt+Print" = "spawn noctalia msg screenshot-window --save-to-file --directory /home/kabirdjain/Pictures/Screenshots"
 
 # Quit
 "Ctrl+Alt+Delete" = "session-quit"

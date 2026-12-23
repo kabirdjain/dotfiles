@@ -37,7 +37,7 @@ local plugin_specs = {
       "L3MON4D3/LuaSnip",
       "rafamadriz/friendly-snippets",
       "saadparwaiz1/cmp_luasnip",
-    }, 
+    },
     config = function()
       require("config.nvim-cmp")
     end,
@@ -162,26 +162,26 @@ local plugin_specs = {
               }
             },
           },
-        }, 
+        },
         documentation = {
           auto_show = true,
           window = { border = "single" },
         },
-        accept = { auto_brackets = { enabled = false } },  
+        accept = { auto_brackets = { enabled = false } },
       },
       signature = {
-        enabled = true, 
+        enabled = true,
         window = { border = "single" },
       },
       sources = {
         default = { 'lazydev', 'omni', 'markdown', 'lsp', 'path', 'snippets', 'buffer' },
-        providers = { 
-          lsp = { 
+        providers = {
+          lsp = {
             fallbacks = {},
           },
           lazydev = {
             name = "LazyDev",
-            module = "lazydev.integrations.blink", 
+            module = "lazydev.integrations.blink",
             score_offset = 100,
           },
           omni = {
@@ -205,7 +205,7 @@ local plugin_specs = {
   },
   {
     "Kaiser-Yang/blink-cmp-dictionary",
-  },  
+  },
   {
     "xzbdmw/colorful-menu.nvim",
     config = function()
@@ -311,7 +311,7 @@ local plugin_specs = {
     config = function()
       require(".config/lsp")
     end,
-  }, 
+  },
   {
     "mason-org/mason-lspconfig.nvim",
     event = 'BufReadPre',
@@ -320,8 +320,8 @@ local plugin_specs = {
         { "mason-org/mason.nvim", opts = {} },
         "neovim/nvim-lspconfig",
     },
-  }, 
-  { 
+  },
+  {
     'romgrk/barbar.nvim',
     dependencies = {
       'lewis6991/gitsigns.nvim', -- OPTIONAL: for git status
@@ -339,12 +339,7 @@ local plugin_specs = {
   },
   {
     "nvim-treesitter/nvim-treesitter",
-    enabled = function()
-      if vim.g.is_mac then
-        return true
-      end
-      return false
-    end,
+    enabled = true,
     event = { 'BufReadPost', 'BufNewFile' },
     build = ":TSUpdate",
     config = function()
@@ -467,6 +462,7 @@ local plugin_specs = {
   -- fancy start screen
   {
     "nvimdev/dashboard-nvim",
+    enabled = false,
     cond = firenvim_not_active,
     config = function()
       require("config.dashboard-nvim")
@@ -1023,15 +1019,15 @@ local plugin_specs = {
             }
           end,
         },
-      }, 
+      },
       dim = { enabled = true },
-      explorer = { enabled = true }, 
-      image = { 
+      explorer = { enabled = true },
+      image = {
         enabled = true,
-        doc = { 
-          inline = false,
-          float = true 
-        }, 
+        doc = {
+          inline = true,
+          float = true
+        },
       },
       indent = { enabled = true },
       input = { enabled = true },
